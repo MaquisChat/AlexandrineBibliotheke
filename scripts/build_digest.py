@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import ROOT, fetch, load_sources, parse_feed, entry_time, entry_html, entry_link, strip_tags
+from newsletters import fetch_newsletters
 
 PER_SOURCE = 40
 
@@ -86,12 +87,37 @@ def main():
             if it["u"] not in seen:
                 seen.add(it["u"])
                 items.append(it)
+
+    # Email newsletters from the dedicated mailbox, one source per sender.
+    # Only the subject, a short excerpt and the issue's web link go on the page;
+    # the full text is kept for the weekly EPUB.
+    source_rows = [{"n": s["name"], "c": s["category"], "r": s["tier"], "g": s["tags"],
+                    "u": s["site"]} for s in sources]
+    mail_count, senders = 0, {}
+    try:
+        mails = fetch_newsletters(args.days)
+    except Exception as e:
+        mails = []
+        failed.append(f"newsletter mailbox ({type(e).__name__}: {e})")
+    for m in mails:
+        if not m["url"] or m["url"] in seen:
+            continue
+        seen.add(m["url"])
+        if m["sender"] not in senders:
+            senders[m["sender"]] = len(source_rows)
+            source_rows.append({"n": m["sender"], "c": "Email newsletters", "r": 1, "g": "",
+                                "u": m["url"]})
+        item = {"t": m["title"][:220], "u": m["url"], "s": senders[m["sender"]],
+                "d": int(m["time"].timestamp()), "x": m["text"][:220]}
+        if len(m["text"]) >= 2500:
+            item["w"] = len(m["text"].split())
+        items.append(item)
+        mail_count += 1
     items.sort(key=lambda x: -x["d"])
 
     data = {
         "generated": int(now.timestamp()), "days": args.days,
-        "sources": [{"n": s["name"], "c": s["category"], "r": s["tier"], "g": s["tags"],
-                     "u": s["site"]} for s in sources],
+        "sources": source_rows,
         "items": items,
     }
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -109,9 +135,11 @@ def main():
     (site / ".nojekyll").write_text("")
 
     active = len({it["s"] for it in items})
-    print(f"{len(items)} articles from {active} of {len(sources)} sources in the last {args.days} days")
+    print(f"{len(items)} articles from {active} of {len(source_rows)} sources in the last {args.days} days")
+    if mail_count:
+        print(f"{mail_count} of them from {len(senders)} email newsletters")
     if failed:
-        print(f"{len(failed)} feeds failed: " + "; ".join(failed))
+        print(f"{len(failed)} sources failed: " + "; ".join(failed))
 
 
 if __name__ == "__main__":

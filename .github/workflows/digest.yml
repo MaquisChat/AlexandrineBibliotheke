@@ -32,6 +32,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/build_digest.py
+        env:
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASS: ${{ secrets.IMAP_PASS }}
+          IMAP_FOLDER: ${{ secrets.IMAP_FOLDER }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import ROOT, fetch, load_sources, parse_feed, entry_time, entry_html, entry_link, text_len
+from newsletters import fetch_newsletters
 from epub_tools import clean_html, make_epub, send_files
 
 MIN_CHARS = 2500   # shorter entries are teasers, link posts or paid previews
@@ -53,6 +54,22 @@ def main():
         results = list(ex.map(lambda s: collect(s, since, args.per_source), sources))
 
     sections = [(src["name"], arts) for src, arts in results if arts]
+
+    # Email newsletters from the dedicated mailbox, in full, one section per sender.
+    by_sender = {}
+    try:
+        mails = fetch_newsletters(args.days)
+    except Exception as e:
+        mails = []
+        print(f"Newsletter mailbox skipped: {type(e).__name__}: {e}", file=sys.stderr)
+    for m in reversed(mails):
+        if len(m["text"]) < 1500:
+            continue   # receipts, confirmations, one-line notices
+        by_sender.setdefault(m["sender"], []).append({
+            "title": m["title"], "source": m["sender"], "author": "",
+            "date": m["time"].strftime("%-d %b %Y"), "url": m["url"],
+            "html": clean_html(m["html"], m["url"]), "chars": len(m["text"])})
+    sections += list(by_sender.items())
     if not sections:
         print("No new full-text articles this week.")
         return

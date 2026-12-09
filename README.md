@@ -49,13 +49,47 @@ follow those through their email newsletters.
 
 5. Actions tab → run **Digest page** and **Weekly PocketBook delivery** once by hand to check them.
 
-## 3. iOS home screen
+## 3. A mailbox for email newsletters
+
+Some newsletters have no feed, and paid Substacks put only previews in theirs.
+Give Reading Desk an email address of its own and subscribe with that address:
+
+1. Create the address. Either of these works:
+   - **A new free mailbox** used for nothing else (Gmail, Fastmail, Proton with
+     Bridge, etc.). Cleanest: everything that arrives is a newsletter.
+   - **A plus-address on a mailbox you have**, e.g. `you+reading@gmail.com`,
+     with a filter that files mail sent to it under a label such as
+     `Reading Desk`. Then set `IMAP_FOLDER` to that label.
+2. Turn on IMAP access and create an app password for the mailbox.
+3. Add the secrets:
+
+   | Secret | Value |
+   |---|---|
+   | `IMAP_HOST` | e.g. `imap.gmail.com` |
+   | `IMAP_USER`, `IMAP_PASS` | the mailbox login and app password (if left out, `SMTP_USER` and `SMTP_PASS` are used) |
+   | `IMAP_FOLDER` | optional; the folder or label to read, default `INBOX` |
+
+4. Subscribe to newsletters with the new address, or change the address on
+   existing subscriptions (for Substack: Settings → email address).
+
+What happens to each email:
+
+- **Digest page**: subject, a short excerpt and a link to the issue on the web,
+  under "Email newsletters", one entry per sender. The full text is never put on
+  the page, because the page may be public. Emails with no web link are left off.
+- **Weekly EPUB**: the full text, one section per sender, so paid posts reach
+  the PocketBook complete.
+
+The mailbox is only read: nothing is deleted or marked as read. Check what is
+being picked up with `python scripts/newsletters.py`.
+
+## 4. iOS home screen
 
 Open the digest page in Safari → Share → **Add to Home Screen**. It opens full
 screen like an app, with filters for academia, tech and public life, tier 1,
 unread, category and search. Read state is kept per device.
 
-## 4. Sending single articles to the PocketBook
+## 5. Sending single articles to the PocketBook
 
 Create a fine-grained GitHub token limited to this repository with **Actions:
 read and write**. Then either or both:

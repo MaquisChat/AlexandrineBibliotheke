@@ -16,6 +16,10 @@ env:
   SMTP_USER: ${{ secrets.SMTP_USER }}
   SMTP_PASS: ${{ secrets.SMTP_PASS }}
   VERSE_EMAIL: ${{ secrets.VERSE_EMAIL }}
+  IMAP_HOST: ${{ secrets.IMAP_HOST }}
+  IMAP_USER: ${{ secrets.IMAP_USER }}
+  IMAP_PASS: ${{ secrets.IMAP_PASS }}
+  IMAP_FOLDER: ${{ secrets.IMAP_FOLDER }}
 
 jobs:
   bundle:
