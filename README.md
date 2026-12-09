@@ -15,8 +15,8 @@ The scheduled parts run on GitHub Actions, so nothing needs to stay switched on 
 
 Run `python scripts/build_opml.py` and import one of the files it writes to `out/`:
 
-- `reading-desk-tier1.opml`: the 63 most influential sources. Start here.
-- `reading-desk.opml`: all 131 sources with a feed, in folders by category.
+- `reading-desk-tier1.opml`: the most influential sources. Start here.
+- `reading-desk.opml`: every source with a feed, in folders by category.
 
 Apps that import these files and sync between iPhone and iPad:
 
@@ -26,7 +26,7 @@ Apps that import these files and sync between iPhone and iPad:
   in the same app as the feeds. (A Substack's public feed carries only previews
   of paid posts.)
 
-Eighteen publications have no working feed (`feed: null` in `sources.yaml`);
+Some publications have no working feed (`feed: null` in `sources.yaml`);
 follow those through their email newsletters.
 
 ## 2. Cloud job setup
@@ -106,6 +106,15 @@ read and write**. Then either or both:
 The article reaches the device a minute or two later, on its next Wi-Fi sync.
 The job fetches pages without logging in, so paywalled articles are refused
 rather than sent as a stub.
+
+## Back issues
+
+Sources with a `frequency` in `sources.yaml` are print periodicals. The digest's
+**Back issues** view lists them with everything their feeds still carry, grouped
+by month, and a link to each one's own issue archive. Each build also carries
+forward what the previous build held, so issues stay listed after they drop out
+of a feed: three months for weeklies, a year for monthlies and quarterlies.
+Feeds only reach back a few weeks, so the history fills in from now onward.
 
 ## Changing what you follow
 

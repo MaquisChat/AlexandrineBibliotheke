@@ -43,10 +43,13 @@ select, input[type=search], input[type=text], input[type=password] { background:
   border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: .85rem; min-width: 0; }
 input[type=search] { flex: 1 1 140px; }
 main { max-width: 860px; margin: 0 auto; padding: 4px 16px 60px; }
-h2 { font: 600 .8rem/1 inherit; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+h2 { font-size: .8rem; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
   margin: 26px 0 8px; display: flex; gap: 8px; align-items: baseline; }
 h2 .count { font-weight: 400; letter-spacing: 0; text-transform: none; }
 h2 a { color: inherit; text-decoration: none; }
+h2 a.arch { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--accent); }
+h3 { font: 600 .95rem/1.2 Georgia, "Iowan Old Style", serif; color: var(--muted); margin: 16px 0 0; }
+.note { color: var(--muted); font-size: .85rem; margin: 18px 0 0; }
 .item { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .item .body { flex: 1; min-width: 0; }
 .item a.t { font: 600 1.06rem/1.3 Georgia, "Iowan Old Style", serif; color: var(--ink); text-decoration: none; }
@@ -85,6 +88,7 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
   <div class="controls" id="controls">
     <button class="chip" data-view="day" aria-pressed="true">By day</button>
     <button class="chip" data-view="pub" aria-pressed="false">By publication</button>
+    <button class="chip" data-view="back" aria-pressed="false">Back issues</button>
     <span class="sep"></span>
     <button class="chip" data-tag="" aria-pressed="true">All</button>
     <button class="chip" data-tag="A" aria-pressed="false">Academia</button>
@@ -138,7 +142,8 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
   function set(k, v) { try { LS.setItem(k, v); } catch (e) {} }
   var read = {};
   try { read = JSON.parse(get("rd-read", "{}")) || {}; } catch (e) { read = {}; }
-  var cutoff = D.generated - D.days * 86400;
+  var cutoff = D.generated - 400 * 86400;
+  var recent = D.generated - D.days * 86400;
   Object.keys(read).forEach(function (k) { if (read[k] < cutoff) delete read[k]; });
 
   var $ = function (id) { return document.getElementById(id); };
@@ -200,8 +205,10 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
 
   function render() {
     var q = state.q.toLowerCase();
+    var back = state.view === "back";
     var shown = items.filter(function (it) {
       var s = S[it.s];
+      if (back ? !s.f : it.d < recent) return false;
       if (state.tag && s.g.indexOf(state.tag) < 0) return false;
       if (state.tier1 && s.r !== 1) return false;
       if (state.cat && s.c !== state.cat) return false;
@@ -217,7 +224,9 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
       if (!(k in idx)) { idx[k] = groups.length; groups.push({ k: k, first: it, items: [] }); }
       groups[idx[k]].items.push(it);
     });
-    if (state.view === "pub") groups.sort(function (a, b) {
+    if (back) frag.appendChild(el("div", "note", "Weekly, monthly and quarterly periodicals, with everything " +
+      "their feeds still carry: up to three months for weeklies and a year for the rest. The archive link opens each one's own index of issues."));
+    if (state.view !== "day") groups.sort(function (a, b) {
       var x = S[a.first.s], y = S[b.first.s];
       return x.r - y.r || cats.indexOf(x.c) - cats.indexOf(y.c) || x.n.localeCompare(y.n);
     });
@@ -225,9 +234,17 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
       var h = el("h2");
       if (state.view === "day") h.appendChild(document.createTextNode(dayLabel(g.first.d)));
       else { var s = S[g.first.s], l = el("a", null, s.n); l.href = safeUrl(s.u); l.target = "_blank"; l.rel = "noopener"; h.appendChild(l); }
-      h.appendChild(el("span", "count", g.items.length + (g.items.length === 1 ? " new" : " new")));
+      h.appendChild(el("span", "count", back ? S[g.first.s].f : g.items.length + " new"));
+      if (back) { var ar = el("a", "arch", S[g.first.s].a === S[g.first.s].u ? "Website" : "Issue archive"); ar.href = safeUrl(S[g.first.s].a); ar.target = "_blank"; ar.rel = "noopener"; h.appendChild(ar); }
       frag.appendChild(h);
-      g.items.forEach(function (it) { frag.appendChild(row(it, state.view === "day")); });
+      var month = "";
+      g.items.forEach(function (it) {
+        if (back) {
+          var m = new Date(it.d * 1000).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+          if (m !== month) { month = m; frag.appendChild(el("h3", null, m)); }
+        }
+        frag.appendChild(row(it, state.view === "day"));
+      });
     });
     list.appendChild(frag);
   }

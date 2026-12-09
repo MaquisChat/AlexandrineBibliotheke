@@ -7,6 +7,8 @@ iPad home screen. Feeds that fail are skipped and listed at the end.
 import argparse
 import datetime as dt
 import json
+import os
+import re
 import struct
 import sys
 import zlib
@@ -18,6 +20,11 @@ from common import ROOT, fetch, load_sources, parse_feed, entry_time, entry_html
 from newsletters import fetch_newsletters
 
 PER_SOURCE = 40
+# Print periodicals keep their back issues on the page for much longer than the
+# day-to-day window: about a quarter for weeklies, a year for everything slower.
+BACK_DAYS = {"weekly": 90, "biweekly": 90}
+BACK_DAYS_DEFAULT = 365
+BACK_PER_SOURCE = 150
 SEARCH_META = ('<meta name="claude:search" content="Reading Desk is a digest of new articles from '
                'influential magazines, journals and newsletters. Browse by day or by publication, '
                'filter by academia, tech or public life, search titles, and tap a headline to open '
@@ -25,8 +32,39 @@ SEARCH_META = ('<meta name="claude:search" content="Reading Desk is a digest of 
                'a feed reader or news digest.">\n')
 
 
+def keep_days(src, days):
+    """How many days of articles to keep for a source."""
+    f = src.get("frequency")
+    return max(days, BACK_DAYS.get(f, BACK_DAYS_DEFAULT)) if f else days
+
+
+def load_previous(url):
+    """Articles from the page as last published, keyed by source name, so back
+    issues survive after they drop out of a feed. Returns {} if unavailable."""
+    if url == "auto":
+        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        if "/" not in repo:
+            return {}
+        owner, name = repo.split("/", 1)
+        url = f"https://{owner.lower()}.github.io/{name}/"
+    try:
+        r = fetch(url)
+        m = re.search(r'<script id="data" type="application/json">(.*?)</script>', r.text, re.S)
+        if r.status_code != 200 or not m:
+            return {}
+        old = json.loads(m.group(1).replace("<\\/", "</"))
+        out = {}
+        for it in old["items"]:
+            out.setdefault(old["sources"][it["s"]]["n"], []).append(it)
+        return out
+    except Exception as e:
+        print(f"Previous page not used: {type(e).__name__}", file=sys.stderr)
+        return {}
+
+
 def collect(args):
-    i, src, since, now = args
+    i, src, days, now = args
+    since = now - dt.timedelta(days=keep_days(src, days))
     try:
         r = fetch(src["feed"])
         if r.status_code != 200:
@@ -51,7 +89,7 @@ def collect(args):
             item["w"] = len(text.split())
         items.append(item)
     items.sort(key=lambda x: -x["d"])
-    return i, items[:PER_SOURCE], None
+    return i, items[:BACK_PER_SOURCE if src.get("frequency") else PER_SOURCE], None
 
 
 def png(size, bg=(138, 42, 28), fg=(247, 244, 238)):
@@ -78,13 +116,16 @@ def main():
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--artifact", metavar="DIR",
                     help="also write a two-file version for publishing as a Claude artifact")
+    ap.add_argument("--previous", metavar="URL",
+                    help="address of the page as last published, to carry back issues forward; "
+                         "'auto' works it out on GitHub Actions")
     args = ap.parse_args()
 
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(days=args.days)
     sources = load_sources()
     with ThreadPoolExecutor(16) as ex:
-        results = list(ex.map(collect, [(i, s, since, now) for i, s in enumerate(sources)]))
+        results = list(ex.map(collect, [(i, s, args.days, now) for i, s in enumerate(sources)]))
 
     items, failed, seen = [], [], set()
     for i, got, err in results:
@@ -95,11 +136,36 @@ def main():
                 seen.add(it["u"])
                 items.append(it)
 
+    # Carry forward back issues of periodicals that have dropped out of their feeds.
+    carried = 0
+    if args.previous:
+        previous = load_previous(args.previous)
+        for i, src in enumerate(sources):
+            if not src.get("frequency"):
+                continue
+            floor = (now - dt.timedelta(days=keep_days(src, args.days))).timestamp()
+            for it in previous.get(src["name"], []):
+                url = it.get("u", "")
+                if url.startswith(("http://", "https://")) and url not in seen and it.get("d", 0) >= floor:
+                    seen.add(url)
+                    items.append({**it, "s": i})
+                    carried += 1
+    # Older articles keep their title and date but drop the excerpt, to keep the page light.
+    recent = since.timestamp()
+    for it in items:
+        if it["d"] < recent:
+            it.pop("x", None)
+
     # Email newsletters from the dedicated mailbox, one source per sender.
     # Only the subject, a short excerpt and the issue's web link go on the page;
     # the full text is kept for the weekly EPUB.
-    source_rows = [{"n": s["name"], "c": s["category"], "r": s["tier"], "g": s["tags"],
-                    "u": s["site"]} for s in sources]
+    source_rows = []
+    for s in sources:
+        row = {"n": s["name"], "c": s["category"], "r": s["tier"], "g": s["tags"], "u": s["site"]}
+        if s.get("frequency"):
+            row["f"] = s["frequency"]
+            row["a"] = s.get("archive") or s["site"]
+        source_rows.append(row)
     mail_count, senders = 0, {}
     try:
         mails = fetch_newsletters(args.days)
@@ -158,7 +224,11 @@ def main():
     (site / ".nojekyll").write_text("")
 
     active = len({it["s"] for it in items})
-    print(f"{len(items)} articles from {active} of {len(source_rows)} sources in the last {args.days} days")
+    back = sum(1 for it in items if it["d"] < recent)
+    print(f"{len(items) - back} articles from the last {args.days} days, "
+          f"from {active} of {len(source_rows)} sources")
+    print(f"{back} older articles kept as back issues of periodicals "
+          f"({carried} carried over from the last build)")
     if mail_count:
         print(f"{mail_count} of them from {len(senders)} email newsletters")
     if failed:

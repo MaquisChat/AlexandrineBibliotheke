@@ -5,6 +5,8 @@
 # verse: true puts a source in the weekly EPUB for the PocketBook.
 # feed: null means no working feed was found; follow those by email newsletter.
 # verified: false means the site refused the automated check, so the address is untested.
+# frequency: how often a print periodical appears; these keep back issues in the digest.
+# archive: the periodical's own index of back issues.
 
 General long form:
 - name: The New Yorker
@@ -14,6 +16,8 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
+  archive: https://www.newyorker.com/archive
 - name: The Atlantic
   site: https://www.theatlantic.com
   feed: https://www.theatlantic.com/feed/all/
@@ -21,6 +25,8 @@ General long form:
   tags: P
   full_text: true
   verse: true
+  frequency: monthly
+  archive: https://www.theatlantic.com/magazine/backissues/
 - name: The New York Times Magazine
   site: https://www.nytimes.com/section/magazine
   feed: https://rss.nytimes.com/services/xml/rss/nyt/Magazine.xml
@@ -28,6 +34,7 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
 - name: 'The Economist: Leaders'
   site: https://www.economist.com/leaders
   feed: https://www.economist.com/leaders/rss.xml
@@ -35,6 +42,8 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
+  archive: https://www.economist.com/weeklyedition/archive
 - name: 'The Economist: Briefing'
   site: https://www.economist.com/briefing
   feed: https://www.economist.com/briefing/rss.xml
@@ -42,6 +51,8 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
+  archive: https://www.economist.com/weeklyedition/archive
 - name: 1843 Magazine
   site: https://www.economist.com/1843
   feed: https://www.economist.com/1843/rss.xml
@@ -56,6 +67,8 @@ General long form:
   tags: P
   full_text: true
   verse: true
+  frequency: monthly
+  archive: https://harpers.org/issues/
 - name: The Guardian Long Read
   site: https://www.theguardian.com/news/series/the-long-read
   feed: https://www.theguardian.com/news/series/the-long-read/rss
@@ -71,6 +84,7 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
 - name: ProPublica
   site: https://www.propublica.org
   feed: https://www.propublica.org/feeds/propublica/main
@@ -85,6 +99,7 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: biweekly
 - name: Vanity Fair
   site: https://www.vanityfair.com
   feed: https://www.vanityfair.com/feed/rss
@@ -92,6 +107,8 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://archive.vanityfair.com/
 - name: Bloomberg Businessweek
   site: https://www.bloomberg.com/businessweek
   feed: https://www.bloomberg.com/feeds/businessweek/news.rss
@@ -99,6 +116,8 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://www.bloomberg.com/businessweek
 - name: Texas Monthly
   site: https://www.texasmonthly.com
   feed: https://www.texasmonthly.com/feed/
@@ -106,6 +125,7 @@ General long form:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
 - name: 'Rolling Stone: Features'
   site: https://www.rollingstone.com/culture/culture-features/
   feed: https://www.rollingstone.com/culture/culture-features/feed/
@@ -128,6 +148,8 @@ Book reviews and ideas:
   tags: AP
   full_text: false
   verse: false
+  frequency: biweekly
+  archive: https://www.nybooks.com/issues/
 - name: London Review of Books
   site: https://www.lrb.co.uk
   feed: https://www.lrb.co.uk/feeds/rss
@@ -135,6 +157,8 @@ Book reviews and ideas:
   tags: AP
   full_text: false
   verse: false
+  frequency: biweekly
+  archive: https://www.lrb.co.uk/the-paper
 - name: Times Literary Supplement
   site: https://www.the-tls.co.uk
   feed: https://www.the-tls.com/feed/
@@ -143,6 +167,8 @@ Book reviews and ideas:
   full_text: false
   verified: false
   verse: false
+  frequency: weekly
+  archive: https://www.the-tls.co.uk/issues/
 - name: Boston Review
   site: https://www.bostonreview.net
   feed: null
@@ -150,40 +176,12 @@ Book reviews and ideas:
   tags: AP
   full_text: false
   verse: false
+  frequency: quarterly
 - name: Aeon
   site: https://aeon.co
   feed: https://aeon.co/feed.rss
   tier: 1
   tags: A
-  full_text: false
-  verse: false
-- name: n+1
-  site: https://www.nplusonemag.com
-  feed: https://www.nplusonemag.com/feed/
-  tier: 1
-  tags: AP
-  full_text: false
-  verified: false
-  verse: false
-- name: The Point
-  site: https://thepointmag.com
-  feed: https://thepointmag.com/feed/
-  tier: 1
-  tags: A
-  full_text: false
-  verse: false
-- name: The Drift
-  site: https://www.thedriftmag.com
-  feed: https://www.thedriftmag.com/feed/
-  tier: 1
-  tags: AP
-  full_text: false
-  verse: false
-- name: The Baffler
-  site: https://thebaffler.com
-  feed: https://thebaffler.com/feed
-  tier: 1
-  tags: P
   full_text: false
   verse: false
 - name: Los Angeles Review of Books
@@ -193,6 +191,8 @@ Book reviews and ideas:
   tags: A
   full_text: false
   verse: false
+  frequency: quarterly
+  archive: https://lareviewofbooks.org/quarterly/
 - name: Bookforum
   site: https://www.bookforum.com
   feed: null
@@ -200,27 +200,8 @@ Book reviews and ideas:
   tags: A
   full_text: false
   verse: false
-- name: Liberties
-  site: https://libertiesjournal.com
-  feed: https://libertiesjournal.com/feed/
-  tier: 2
-  tags: AP
-  full_text: false
-  verse: false
-- name: The Hedgehog Review
-  site: https://hedgehogreview.com
-  feed: null
-  tier: 2
-  tags: A
-  full_text: false
-  verse: false
-- name: The Yale Review
-  site: https://yalereview.org
-  feed: null
-  tier: 2
-  tags: A
-  full_text: false
-  verse: false
+  frequency: quarterly
+  archive: https://www.bookforum.com/print
 - name: Public Books
   site: https://www.publicbooks.org
   feed: https://www.publicbooks.org/feed/
@@ -236,6 +217,69 @@ Book reviews and ideas:
   tags: AT
   full_text: true
   verse: false
+Little magazines:
+- name: n+1
+  site: https://www.nplusonemag.com
+  feed: https://www.nplusonemag.com/feed/
+  tier: 1
+  tags: AP
+  full_text: false
+  verified: false
+  verse: false
+  frequency: quarterly
+- name: The Point
+  site: https://thepointmag.com
+  feed: https://thepointmag.com/feed/
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: The Drift
+  site: https://www.thedriftmag.com
+  feed: https://www.thedriftmag.com/feed/
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://www.thedriftmag.com/issues/
+- name: The Baffler
+  site: https://thebaffler.com
+  feed: https://thebaffler.com/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://thebaffler.com/issues
+- name: Liberties
+  site: https://libertiesjournal.com
+  feed: https://libertiesjournal.com/feed/
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://libertiesjournal.com/issues/
+- name: The Hedgehog Review
+  site: https://hedgehogreview.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://hedgehogreview.com/issues
+- name: The Yale Review
+  site: https://yalereview.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://yalereview.org/issues
 - name: The Paris Review
   site: https://www.theparisreview.org
   feed: https://www.theparisreview.org/blog/feed/
@@ -243,6 +287,8 @@ Book reviews and ideas:
   tags: A
   full_text: true
   verse: false
+  frequency: quarterly
+  archive: https://www.theparisreview.org/back-issues
 - name: Granta
   site: https://granta.com
   feed: https://granta.com/feed/
@@ -250,6 +296,8 @@ Book reviews and ideas:
   tags: A
   full_text: true
   verse: false
+  frequency: quarterly
+  archive: https://granta.com/issues/
 - name: Dissent
   site: https://www.dissentmagazine.org
   feed: https://www.dissentmagazine.org/feed/
@@ -258,6 +306,276 @@ Book reviews and ideas:
   full_text: false
   verified: false
   verse: false
+  frequency: quarterly
+  archive: https://www.dissentmagazine.org/issues/
+- name: Logic(s)
+  site: https://logicmag.io
+  feed: https://logicmag.io/rss.xml
+  tier: 2
+  tags: AT
+  full_text: true
+  verse: false
+  frequency: quarterly
+- name: Kernel
+  site: https://kernelmag.io
+  feed: null
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: Parapraxis
+  site: https://www.parapraxismagazine.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: Jewish Currents
+  site: https://jewishcurrents.org
+  feed: https://jewishcurrents.org/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: Lux
+  site: https://lux-magazine.com
+  feed: null
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: The New Inquiry
+  site: https://thenewinquiry.com
+  feed: https://thenewinquiry.com/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Cabinet
+  site: https://www.cabinetmagazine.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  archive: https://www.cabinetmagazine.org/issues/
+- name: The Believer
+  site: https://www.thebeliever.net
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://www.thebeliever.net/issues/
+- name: The Lamp
+  site: https://thelampmagazine.com
+  feed: null
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+  frequency: bimonthly
+  archive: https://thelampmagazine.com/issues
+- name: Plough
+  site: https://www.plough.com
+  feed: null
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://www.plough.com/en/subscriptions/quarterly
+- name: Commonweal
+  site: https://www.commonwealmagazine.org
+  feed: https://www.commonwealmagazine.org/rss/all
+  tier: 2
+  tags: AP
+  full_text: true
+  verse: false
+  frequency: monthly
+  archive: https://www.commonwealmagazine.org/issues
+- name: Mars Review of Books
+  site: https://marsreview.org
+  feed: https://marsreview.org/feed
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+  frequency: quarterly
+- name: Raritan
+  site: https://raritanquarterly.rutgers.edu
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://raritanquarterly.rutgers.edu/issue-index
+- name: The Threepenny Review
+  site: https://www.threepennyreview.com
+  feed: https://www.threepennyreview.com/feed/
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: The Hudson Review
+  site: https://hudsonreview.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: The Kenyon Review
+  site: https://kenyonreview.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://kenyonreview.org/journal/
+- name: The Sewanee Review
+  site: https://thesewaneereview.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+  archive: https://thesewaneereview.com/issues
+- name: Salmagundi
+  site: https://salmagundi.skidmore.edu
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: quarterly
+- name: The New Criterion
+  site: https://newcriterion.com
+  feed: https://newcriterion.com/feed/
+  tier: 1
+  tags: AP
+  full_text: true
+  verse: false
+  frequency: monthly
+  archive: https://newcriterion.com/issues/
+- name: Current Affairs
+  site: https://www.currentaffairs.org
+  feed: null
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+  frequency: bimonthly
+  archive: https://www.currentaffairs.org/magazine
+- name: Protean
+  site: https://proteanmag.com
+  feed: https://proteanmag.com/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Damage
+  site: https://damagemag.com
+  feed: https://www.damagemag.com/feed
+  tier: 2
+  tags: AP
+  full_text: true
+  verse: false
+- name: The Dial
+  site: https://www.thedial.world
+  feed: null
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+  frequency: monthly
+  archive: https://www.thedial.world/issues
+- name: The Brooklyn Rail
+  site: https://brooklynrail.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+  frequency: monthly
+  archive: https://brooklynrail.org/archive
+- name: Guernica
+  site: https://www.guernicamag.com
+  feed: https://www.guernicamag.com/feed/
+  tier: 2
+  tags: AP
+  full_text: true
+  verse: false
+- name: e-flux Journal
+  site: https://www.e-flux.com/journal
+  feed: https://www.e-flux.com/journal/feed.xml
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+  frequency: monthly
+  archive: https://www.e-flux.com/journal/
+- name: The Metropolitan Review
+  site: https://www.metropolitanreview.org
+  feed: https://www.metropolitanreview.org/feed
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Cleveland Review of Books
+  site: https://www.clereviewofbooks.com
+  feed: https://clereviewofbooks.com/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Fare Forward
+  site: https://farefwd.com
+  feed: https://farefwd.com/index.php/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+  frequency: quarterly
+- name: Triple Canopy
+  site: https://canopycanopycanopy.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: The White Review
+  site: https://www.thewhitereview.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: The European Review of Books
+  site: https://europeanreviewofbooks.com
+  feed: https://europeanreviewofbooks.com/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+  frequency: quarterly
+  archive: https://europeanreviewofbooks.com/issues
+- name: The Ideas Letter
+  site: https://www.theideasletter.org
+  feed: null
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+  frequency: biweekly
 Politics and world affairs:
 - name: Foreign Affairs
   site: https://www.foreignaffairs.com
@@ -266,6 +584,8 @@ Politics and world affairs:
   tags: AP
   full_text: false
   verse: false
+  frequency: bimonthly
+  archive: https://www.foreignaffairs.com/issues
 - name: Foreign Policy
   site: https://foreignpolicy.com
   feed: https://foreignpolicy.com/feed/
@@ -273,6 +593,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: quarterly
+  archive: https://foreignpolicy.com/the-magazine/
 - name: War on the Rocks
   site: https://warontherocks.com
   feed: https://warontherocks.com/feed/
@@ -294,6 +616,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://www.thenation.com/issues/
 - name: Jacobin
   site: https://jacobin.com
   feed: https://jacobin.com/feed/
@@ -301,6 +625,7 @@ Politics and world affairs:
   tags: P
   full_text: true
   verse: true
+  frequency: quarterly
 - name: The New Republic
   site: https://newrepublic.com
   feed: https://newrepublic.com/rss.xml
@@ -308,6 +633,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://newrepublic.com/magazine
 - name: The American Prospect
   site: https://prospect.org
   feed: https://prospect.org/feed/
@@ -315,6 +642,8 @@ Politics and world affairs:
   tags: P
   full_text: true
   verse: false
+  frequency: bimonthly
+  archive: https://prospect.org/magazine/
 - name: New Left Review
   site: https://newleftreview.org
   feed: https://newleftreview.org/feed
@@ -322,6 +651,8 @@ Politics and world affairs:
   tags: A
   full_text: false
   verse: false
+  frequency: bimonthly
+  archive: https://newleftreview.org/issues
 - name: Phenomenal World
   site: https://www.phenomenalworld.org
   feed: https://phenomenalworld.org/feed/
@@ -336,6 +667,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://www.nationalreview.com/magazine/
 - name: Claremont Review of Books
   site: https://claremontreviewofbooks.com
   feed: https://claremontreviewofbooks.com/feed/
@@ -343,6 +676,8 @@ Politics and world affairs:
   tags: AP
   full_text: true
   verse: true
+  frequency: quarterly
+  archive: https://claremontreviewofbooks.com/issues/
 - name: American Affairs
   site: https://americanaffairsjournal.org
   feed: https://americanaffairsjournal.org/feed/
@@ -350,6 +685,7 @@ Politics and world affairs:
   tags: AP
   full_text: false
   verse: false
+  frequency: quarterly
 - name: National Affairs
   site: https://www.nationalaffairs.com
   feed: null
@@ -357,6 +693,7 @@ Politics and world affairs:
   tags: AP
   full_text: false
   verse: false
+  frequency: quarterly
 - name: City Journal
   site: https://www.city-journal.org
   feed: https://www.city-journal.org/rss.xml
@@ -364,6 +701,7 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: quarterly
 - name: Commentary
   site: https://www.commentary.org
   feed: https://www.commentary.org/feed/
@@ -371,6 +709,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://www.commentary.org/issues/
 - name: First Things
   site: https://firstthings.com
   feed: https://firstthings.com/feed/
@@ -378,6 +718,8 @@ Politics and world affairs:
   tags: AP
   full_text: true
   verse: false
+  frequency: monthly
+  archive: https://firstthings.com/issues/
 - name: Compact
   site: https://www.compactmag.com
   feed: https://www.compactmag.com/rss/
@@ -420,6 +762,8 @@ Politics and world affairs:
   tags: P
   full_text: true
   verse: false
+  frequency: monthly
+  archive: https://reason.com/magazine/
 - name: Washington Monthly
   site: https://washingtonmonthly.com
   feed: https://washingtonmonthly.com/feed/
@@ -427,6 +771,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: bimonthly
+  archive: https://washingtonmonthly.com/magazine/
 - name: Democracy Journal
   site: https://democracyjournal.org
   feed: https://democracyjournal.org/feed/
@@ -434,6 +780,7 @@ Politics and world affairs:
   tags: AP
   full_text: true
   verse: false
+  frequency: quarterly
 - name: Prospect (UK)
   site: https://www.prospectmagazine.co.uk
   feed: null
@@ -441,6 +788,8 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://www.prospectmagazine.co.uk/issues
 - name: New Statesman
   site: https://www.newstatesman.com
   feed: https://www.newstatesman.com/feed
@@ -448,6 +797,7 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
 - name: The Spectator
   site: https://www.spectator.co.uk
   feed: null
@@ -455,6 +805,7 @@ Politics and world affairs:
   tags: P
   full_text: false
   verse: false
+  frequency: weekly
 - name: UnHerd
   site: https://unherd.com
   feed: https://unherd.com/feed/
@@ -469,6 +820,8 @@ Politics and world affairs:
   tags: AP
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://mondediplo.com/archives
 - name: Project Syndicate
   site: https://www.project-syndicate.org
   feed: https://www.project-syndicate.org/rss
@@ -484,6 +837,8 @@ Tech:
   tags: T
   full_text: false
   verse: false
+  frequency: bimonthly
+  archive: https://www.wired.com/magazine/
 - name: 'Wired: Longreads'
   site: https://www.wired.com/tag/longreads/
   feed: https://www.wired.com/feed/tag/longreads/latest/rss
@@ -498,6 +853,8 @@ Tech:
   tags: AT
   full_text: true
   verse: true
+  frequency: bimonthly
+  archive: https://www.technologyreview.com/magazine/
 - name: Stratechery
   site: https://stratechery.com
   feed: https://stratechery.com/feed/
@@ -512,6 +869,7 @@ Tech:
   tags: AT
   full_text: true
   verse: true
+  frequency: quarterly
 - name: Asterisk
   site: https://asteriskmag.com
   feed: https://asteriskmag.com/feed
@@ -519,6 +877,8 @@ Tech:
   tags: AT
   full_text: false
   verse: false
+  frequency: quarterly
+  archive: https://asteriskmag.com/issues
 - name: IEEE Spectrum
   site: https://spectrum.ieee.org
   feed: https://spectrum.ieee.org/feeds/feed.rss
@@ -526,6 +886,8 @@ Tech:
   tags: AT
   full_text: true
   verse: true
+  frequency: monthly
+  archive: https://spectrum.ieee.org/magazine/
 - name: Communications of the ACM
   site: https://cacm.acm.org
   feed: https://cacm.acm.org/feed/
@@ -534,6 +896,8 @@ Tech:
   full_text: false
   verified: false
   verse: false
+  frequency: monthly
+  archive: https://cacm.acm.org/issues/
 - name: Rest of World
   site: https://restofworld.org
   feed: https://restofworld.org/feed/latest/
@@ -576,13 +940,8 @@ Tech:
   tags: AT
   full_text: false
   verse: false
-- name: Logic(s)
-  site: https://logicmag.io
-  feed: https://logicmag.io/rss.xml
-  tier: 2
-  tags: AT
-  full_text: true
-  verse: false
+  frequency: quarterly
+  archive: https://www.thenewatlantis.com/issues
 - name: Palladium
   site: https://www.palladiummag.com
   feed: https://www.palladiummag.com/feed/index.xml
@@ -590,6 +949,7 @@ Tech:
   tags: T
   full_text: true
   verse: false
+  frequency: quarterly
 - name: Arena
   site: https://arenamag.com
   feed: null
@@ -597,15 +957,9 @@ Tech:
   tags: T
   full_text: false
   verse: false
+  frequency: quarterly
 - name: Colossus Review
   site: https://joincolossus.com
-  feed: null
-  tier: 2
-  tags: T
-  full_text: false
-  verse: false
-- name: Kernel
-  site: https://kernelmag.io
   feed: null
   tier: 2
   tags: T
@@ -661,6 +1015,8 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: weekly
+  archive: https://www.nature.com/nature/volumes
 - name: 'Science: News'
   site: https://www.science.org/news
   feed: https://www.science.org/rss/news_current.xml
@@ -668,6 +1024,8 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: weekly
+  archive: https://www.science.org/loi/science
 - name: Quanta Magazine
   site: https://www.quantamagazine.org
   feed: https://www.quantamagazine.org/feed/
@@ -682,6 +1040,8 @@ Science and academia:
   tags: AP
   full_text: false
   verse: false
+  frequency: monthly
+  archive: https://www.scientificamerican.com/archive/issues/
 - name: New Scientist
   site: https://www.newscientist.com
   feed: https://www.newscientist.com/feed/home/
@@ -690,6 +1050,8 @@ Science and academia:
   full_text: false
   verified: false
   verse: false
+  frequency: weekly
+  archive: https://www.newscientist.com/issues/
 - name: Nautilus
   site: https://nautil.us
   feed: https://nautil.us/feed
@@ -697,6 +1059,7 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: bimonthly
 - name: Undark
   site: https://undark.org
   feed: https://undark.org/feed/
@@ -725,6 +1088,8 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: biweekly
+  archive: https://www.chronicle.com/issue
 - name: Inside Higher Ed
   site: https://www.insidehighered.com
   feed: https://www.insidehighered.com/rss.xml
@@ -739,6 +1104,7 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: weekly
 - name: Issues in Science and Technology
   site: https://issues.org
   feed: https://issues.org/feed/
@@ -746,6 +1112,7 @@ Science and academia:
   tags: AT
   full_text: false
   verse: false
+  frequency: quarterly
 - name: Daedalus
   site: https://www.amacad.org/daedalus
   feed: null
@@ -753,6 +1120,8 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: quarterly
+  archive: https://www.amacad.org/daedalus/past-issues
 - name: Journal of Economic Perspectives
   site: https://www.aeaweb.org/journals/jep
   feed: null
@@ -760,6 +1129,8 @@ Science and academia:
   tags: A
   full_text: false
   verse: false
+  frequency: quarterly
+  archive: https://www.aeaweb.org/journals/jep/issues
 - name: Harvard Business Review
   site: https://hbr.org
   feed: http://feeds.hbr.org/harvardbusiness
@@ -767,6 +1138,8 @@ Science and academia:
   tags: AP
   full_text: false
   verse: false
+  frequency: bimonthly
+  archive: https://hbr.org/magazine
 - name: MIT Sloan Management Review
   site: https://sloanreview.mit.edu
   feed: https://sloanreview.mit.edu/feed/
@@ -774,6 +1147,8 @@ Science and academia:
   tags: A
   full_text: true
   verse: false
+  frequency: quarterly
+  archive: https://sloanreview.mit.edu/issue/
 - name: The Conversation (US)
   site: https://theconversation.com/us
   feed: https://theconversation.com/us/articles.atom
