@@ -28,7 +28,7 @@ BACK_PER_SOURCE = 150
 SEARCH_META = ('<meta name="claude:search" content="Reading Desk is a digest of new articles from '
                'influential magazines, journals and newsletters. Browse by day or by publication, '
                'filter by academia, tech or public life, search titles, and tap a headline to open '
-               'the article. A plain reading list in a warm paper style with light and dark modes; '
+               'the article. A plain reading list on a dark background; '
                'a feed reader or news digest.">\n')
 
 
@@ -216,7 +216,7 @@ def main():
             json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n")
     (site / "manifest.webmanifest").write_text(json.dumps({
         "name": "Reading Desk", "short_name": "Reading Desk", "start_url": ".",
-        "display": "standalone", "background_color": "#f7f4ee", "theme_color": "#8a2a1c",
+        "display": "standalone", "background_color": "#16150f", "theme_color": "#16150f",
         "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     (site / "icon-180.png").write_bytes(png(180))

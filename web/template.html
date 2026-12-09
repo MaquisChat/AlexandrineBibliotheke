@@ -6,20 +6,16 @@
 <title>Reading Desk</title>
 __SEARCH_META__<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Reading Desk">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16150f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <style>
 :root {
-  --bg: #f7f4ee; --card: #fffdf8; --ink: #1d1b16; --muted: #6b665b; --line: #e2dccf;
-  --accent: #8a2a1c; --chip: #ece6d8; --read: #a39d90;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #16150f; --card: #1e1d16; --ink: #ece7da; --muted: #a09a8a; --line: #33312a;
-          --accent: #e58a73; --chip: #2a2820; --read: #6f6a5e; }
+  color-scheme: dark;
+  --bg: #16150f; --card: #1e1d16; --ink: #ece7da; --muted: #a09a8a; --line: #33312a;
+  --accent: #e58a73; --chip: #2a2820; --read: #6f6a5e;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -76,7 +72,7 @@ h2 a.arch + .hide-pub { margin-left: 10px; }
 .send { align-self: center; background: none; border: 1px solid var(--line); border-radius: 8px;
   padding: 6px 9px; font-size: .78rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .send:disabled { opacity: .6; cursor: default; }
-.send.ok { color: #2f7d4f; border-color: #2f7d4f; }
+.send.ok { color: #7fc79a; border-color: #7fc79a; }
 .send.err { color: var(--accent); border-color: var(--accent); }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
