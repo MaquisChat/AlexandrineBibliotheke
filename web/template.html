@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reading Desk</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
+__SEARCH_META__<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Reading Desk">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
@@ -71,6 +71,7 @@ dialog label { display: block; font-size: .8rem; color: var(--muted); margin: 10
 dialog input { width: 100%; padding: 8px; }
 dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 .btn { background: var(--ink); color: var(--bg); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.artifact .gh-only { display: none; }
 .btn.ghost { background: none; color: var(--muted); border: 1px solid var(--line); }
 </style>
 </head>
@@ -99,7 +100,8 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
 <main id="list"></main>
 
 <dialog id="settings">
-  <h3>Send to PocketBook</h3>
+  <h3>Settings</h3>
+  <div class="gh-only">
   <p>To show a "Verse" button on every article, enter your GitHub repository and a
   fine-grained token that has Actions read and write access to that one repository.
   Both are stored only in this browser.</p>
@@ -107,10 +109,11 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
   <input type="text" id="repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you/reading-desk">
   <label for="token">Token</label>
   <input type="password" id="token" autocomplete="off">
+  </div>
   <div class="row">
     <button class="btn ghost" id="clear-read">Mark all unread</button>
     <button class="btn ghost" id="cancel">Cancel</button>
-    <button class="btn" id="save">Save</button>
+    <button class="btn gh-only" id="save">Save</button>
   </div>
 </dialog>
 
@@ -118,7 +121,16 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
 <script>
 (function () {
   "use strict";
-  var D = JSON.parse(document.getElementById("data").textContent);
+  // The data is either embedded in the page or, when published as an artifact,
+  // a file beside it: an array whose first record is the header.
+  var embedded = document.getElementById("data");
+  if (embedded) start(JSON.parse(embedded.textContent));
+  else fetch("data.json").then(function (r) { return r.json(); }).then(function (a) {
+    var D = a[0]; D.items = a.slice(1); D.artifact = true; start(D);
+  }).catch(function () { document.getElementById("list").textContent = "Could not load the article list."; });
+
+  function start(D) {
+  if (D.artifact) document.body.classList.add("artifact");
   var S = D.sources, items = D.items;
   var state = { view: "day", tag: "", tier1: false, unread: false, cat: "", q: "" };
   var LS = window.localStorage;
@@ -148,7 +160,7 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
     if (diff <= 0) return "Today"; if (diff === 1) return "Yesterday";
     return d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
   }
-  function canSend() { return get("rd-repo", "") && get("rd-token", ""); }
+  function canSend() { return !D.artifact && get("rd-repo", "") && get("rd-token", ""); }
 
   function send(url, btn) {
     btn.disabled = true; btn.textContent = "Sending";
@@ -238,6 +250,7 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16
   $("clear-read").addEventListener("click", function () { read = {}; set("rd-read", "{}"); dlg.close(); render(); });
 
   render();
+  }
 })();
 </script>
 </body>

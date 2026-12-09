@@ -18,6 +18,11 @@ from common import ROOT, fetch, load_sources, parse_feed, entry_time, entry_html
 from newsletters import fetch_newsletters
 
 PER_SOURCE = 40
+SEARCH_META = ('<meta name="claude:search" content="Reading Desk is a digest of new articles from '
+               'influential magazines, journals and newsletters. Browse by day or by publication, '
+               'filter by academia, tech or public life, search titles, and tap a headline to open '
+               'the article. A plain reading list in a warm paper style with light and dark modes; '
+               'a feed reader or news digest.">\n')
 
 
 def collect(args):
@@ -71,6 +76,8 @@ def png(size, bg=(138, 42, 28), fg=(247, 244, 238)):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=14)
+    ap.add_argument("--artifact", metavar="DIR",
+                    help="also write a two-file version for publishing as a Claude artifact")
     args = ap.parse_args()
 
     now = dt.datetime.now(dt.timezone.utc)
@@ -124,7 +131,23 @@ def main():
     site = ROOT / "site"
     site.mkdir(exist_ok=True)
     template = (ROOT / "web" / "template.html").read_text()
-    (site / "index.html").write_text(template.replace("__DATA__", blob))
+    (site / "index.html").write_text(
+        template.replace("__SEARCH_META__", "").replace("__DATA__", blob))
+    if args.artifact:
+        art = Path(args.artifact)
+        art.mkdir(parents=True, exist_ok=True)
+        page = template.replace('<script id="data" type="application/json">__DATA__</script>\n', "")
+        for line in ('<link rel="manifest" href="manifest.webmanifest">\n',
+                     '<link rel="apple-touch-icon" href="icon-180.png">\n',
+                     '<link rel="icon" href="icon-180.png">\n'):
+            page = page.replace(line, "")
+        page = page.replace("__SEARCH_META__", SEARCH_META)
+        assert "__DATA__" not in page
+        (art / "index.html").write_text(page)
+        head = {k: v for k, v in data.items() if k != "items"}
+        rows = [head] + items
+        (art / "data.json").write_text("[\n" + ",\n".join(
+            json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n")
     (site / "manifest.webmanifest").write_text(json.dumps({
         "name": "Reading Desk", "short_name": "Reading Desk", "start_url": ".",
         "display": "standalone", "background_color": "#f7f4ee", "theme_color": "#8a2a1c",
