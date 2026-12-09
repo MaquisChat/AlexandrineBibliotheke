@@ -1,0 +1,33 @@
+name: Send article to PocketBook
+
+# Started on demand with one web address: from the "Verse" button on the digest
+# page, from the iOS share sheet shortcut, or from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address of the article
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/push_article.py "$ARTICLE_URL" --send
+        env:
+          ARTICLE_URL: ${{ inputs.url }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          VERSE_EMAIL: ${{ secrets.VERSE_EMAIL }}

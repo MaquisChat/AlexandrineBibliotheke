@@ -1,0 +1,21 @@
+# Whole magazine issues built by Calibre and emailed to the PocketBook each week.
+# `recipe` is the exact name from `ebook-convert --list-recipes`.
+# Set enabled: true for the titles you want. For titles that need your
+# subscription, set `login` to a key in the CALIBRE_LOGINS secret, which is JSON:
+#   {"economist": {"username": "you@example.com", "password": "..."}}
+# A recipe that fails (sites change, some refuse automated fetches) is skipped
+# and reported; the others still send.
+- {recipe: "Harper's Magazine", enabled: true}
+- {recipe: "New York Review of Books (no subscription)", enabled: true}
+- {recipe: "London Review of Books", enabled: false}
+- {recipe: "The New Yorker Magazine", enabled: false}
+- {recipe: "The Atlantic", enabled: false}
+- {recipe: "Foreign Affairs", enabled: false, login: foreignaffairs}
+- {recipe: "The Economist", enabled: false, login: economist}
+- {recipe: "New York Review of Books", enabled: false, login: nyrb}
+- {recipe: "MIT Technology Review Magazine", enabled: false}
+- {recipe: "Scientific American", enabled: false}
+- {recipe: "New Statesman", enabled: false}
+- {recipe: "Spectator Magazine", enabled: false}
+- {recipe: "Prospect Magazine (Free)", enabled: false}
+- {recipe: "The Chronicle of Higher Education", enabled: false, login: chronicle}

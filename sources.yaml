@@ -1,0 +1,1065 @@
+# Every publication the reading desk follows.
+# tier 1 = read closely, tier 2 = skim headlines.
+# tags: A = academia, T = tech, P = public life.
+# full_text: the feed carries whole articles (checked by scripts/check_feeds.py).
+# verse: true puts a source in the weekly EPUB for the PocketBook.
+# feed: null means no working feed was found; follow those by email newsletter.
+# verified: false means the site refused the automated check, so the address is untested.
+
+General long form:
+- name: The New Yorker
+  site: https://www.newyorker.com
+  feed: https://www.newyorker.com/feed/everything
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: The Atlantic
+  site: https://www.theatlantic.com
+  feed: https://www.theatlantic.com/feed/all/
+  tier: 1
+  tags: P
+  full_text: true
+  verse: true
+- name: The New York Times Magazine
+  site: https://www.nytimes.com/section/magazine
+  feed: https://rss.nytimes.com/services/xml/rss/nyt/Magazine.xml
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: 'The Economist: Leaders'
+  site: https://www.economist.com/leaders
+  feed: https://www.economist.com/leaders/rss.xml
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: 'The Economist: Briefing'
+  site: https://www.economist.com/briefing
+  feed: https://www.economist.com/briefing/rss.xml
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: 1843 Magazine
+  site: https://www.economist.com/1843
+  feed: https://www.economist.com/1843/rss.xml
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Harper's Magazine
+  site: https://harpers.org
+  feed: https://harpers.org/feed/
+  tier: 1
+  tags: P
+  full_text: true
+  verse: true
+- name: The Guardian Long Read
+  site: https://www.theguardian.com/news/series/the-long-read
+  feed: https://www.theguardian.com/news/series/the-long-read/rss
+  tier: 1
+  tags: P
+  full_text: false
+  verified: false
+  verse: false
+- name: FT Magazine
+  site: https://www.ft.com/magazine
+  feed: https://www.ft.com/magazine?format=rss
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: ProPublica
+  site: https://www.propublica.org
+  feed: https://www.propublica.org/feeds/propublica/main
+  tier: 1
+  tags: P
+  full_text: true
+  verse: true
+- name: New York Magazine
+  site: https://nymag.com
+  feed: https://feeds.feedburner.com/nymag/intelligencer
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Vanity Fair
+  site: https://www.vanityfair.com
+  feed: https://www.vanityfair.com/feed/rss
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Bloomberg Businessweek
+  site: https://www.bloomberg.com/businessweek
+  feed: https://www.bloomberg.com/feeds/businessweek/news.rss
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Texas Monthly
+  site: https://www.texasmonthly.com
+  feed: https://www.texasmonthly.com/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: 'Rolling Stone: Features'
+  site: https://www.rollingstone.com/culture/culture-features/
+  feed: https://www.rollingstone.com/culture/culture-features/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Der Spiegel International
+  site: https://www.spiegel.de/international/
+  feed: https://www.spiegel.de/international/index.rss
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+Book reviews and ideas:
+- name: The New York Review of Books
+  site: https://www.nybooks.com
+  feed: http://feeds.feedburner.com/nybooks
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: London Review of Books
+  site: https://www.lrb.co.uk
+  feed: https://www.lrb.co.uk/feeds/rss
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: Times Literary Supplement
+  site: https://www.the-tls.co.uk
+  feed: https://www.the-tls.com/feed/
+  tier: 1
+  tags: A
+  full_text: false
+  verified: false
+  verse: false
+- name: Boston Review
+  site: https://www.bostonreview.net
+  feed: null
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: Aeon
+  site: https://aeon.co
+  feed: https://aeon.co/feed.rss
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: n+1
+  site: https://www.nplusonemag.com
+  feed: https://www.nplusonemag.com/feed/
+  tier: 1
+  tags: AP
+  full_text: false
+  verified: false
+  verse: false
+- name: The Point
+  site: https://thepointmag.com
+  feed: https://thepointmag.com/feed/
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: The Drift
+  site: https://www.thedriftmag.com
+  feed: https://www.thedriftmag.com/feed/
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: The Baffler
+  site: https://thebaffler.com
+  feed: https://thebaffler.com/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Los Angeles Review of Books
+  site: https://lareviewofbooks.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Bookforum
+  site: https://www.bookforum.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Liberties
+  site: https://libertiesjournal.com
+  feed: https://libertiesjournal.com/feed/
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+- name: The Hedgehog Review
+  site: https://hedgehogreview.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: The Yale Review
+  site: https://yalereview.org
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Public Books
+  site: https://www.publicbooks.org
+  feed: https://www.publicbooks.org/feed/
+  tier: 2
+  tags: A
+  full_text: false
+  verified: false
+  verse: false
+- name: Noema
+  site: https://www.noemamag.com
+  feed: https://www.noemamag.com/?feed=noemarss
+  tier: 2
+  tags: AT
+  full_text: true
+  verse: false
+- name: The Paris Review
+  site: https://www.theparisreview.org
+  feed: https://www.theparisreview.org/blog/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Granta
+  site: https://granta.com
+  feed: https://granta.com/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Dissent
+  site: https://www.dissentmagazine.org
+  feed: https://www.dissentmagazine.org/feed/
+  tier: 2
+  tags: AP
+  full_text: false
+  verified: false
+  verse: false
+Politics and world affairs:
+- name: Foreign Affairs
+  site: https://www.foreignaffairs.com
+  feed: https://www.foreignaffairs.com/rss.xml
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: Foreign Policy
+  site: https://foreignpolicy.com
+  feed: https://foreignpolicy.com/feed/
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: War on the Rocks
+  site: https://warontherocks.com
+  feed: https://warontherocks.com/feed/
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: Lawfare
+  site: https://www.lawfaremedia.org
+  feed: https://www.lawfaremedia.org/feeds/articles
+  tier: 1
+  tags: AP
+  full_text: true
+  verse: true
+- name: The Nation
+  site: https://www.thenation.com
+  feed: https://www.thenation.com/feed/?post_type=article
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Jacobin
+  site: https://jacobin.com
+  feed: https://jacobin.com/feed/
+  tier: 1
+  tags: P
+  full_text: true
+  verse: true
+- name: The New Republic
+  site: https://newrepublic.com
+  feed: https://newrepublic.com/rss.xml
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: The American Prospect
+  site: https://prospect.org
+  feed: https://prospect.org/feed/
+  tier: 2
+  tags: P
+  full_text: true
+  verse: false
+- name: New Left Review
+  site: https://newleftreview.org
+  feed: https://newleftreview.org/feed
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: Phenomenal World
+  site: https://www.phenomenalworld.org
+  feed: https://phenomenalworld.org/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: National Review
+  site: https://www.nationalreview.com
+  feed: https://www.nationalreview.com/feed/
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Claremont Review of Books
+  site: https://claremontreviewofbooks.com
+  feed: https://claremontreviewofbooks.com/feed/
+  tier: 1
+  tags: AP
+  full_text: true
+  verse: true
+- name: American Affairs
+  site: https://americanaffairsjournal.org
+  feed: https://americanaffairsjournal.org/feed/
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: National Affairs
+  site: https://www.nationalaffairs.com
+  feed: null
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: City Journal
+  site: https://www.city-journal.org
+  feed: https://www.city-journal.org/rss.xml
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Commentary
+  site: https://www.commentary.org
+  feed: https://www.commentary.org/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: First Things
+  site: https://firstthings.com
+  feed: https://firstthings.com/feed/
+  tier: 2
+  tags: AP
+  full_text: true
+  verse: false
+- name: Compact
+  site: https://www.compactmag.com
+  feed: https://www.compactmag.com/rss/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: The Dispatch
+  site: https://thedispatch.com
+  feed: https://thedispatch.com/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: The Free Press
+  site: https://www.thefp.com
+  feed: https://www.thefp.com/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Persuasion
+  site: https://www.persuasion.community
+  feed: https://www.persuasion.community/feed
+  tier: 2
+  tags: P
+  full_text: true
+  verse: false
+- name: The Bulwark
+  site: https://www.thebulwark.com
+  feed: https://www.thebulwark.com/feed
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Reason
+  site: https://reason.com
+  feed: https://reason.com/latest/feed/
+  tier: 2
+  tags: P
+  full_text: true
+  verse: false
+- name: Washington Monthly
+  site: https://washingtonmonthly.com
+  feed: https://washingtonmonthly.com/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Democracy Journal
+  site: https://democracyjournal.org
+  feed: https://democracyjournal.org/feed/
+  tier: 2
+  tags: AP
+  full_text: true
+  verse: false
+- name: Prospect (UK)
+  site: https://www.prospectmagazine.co.uk
+  feed: null
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: New Statesman
+  site: https://www.newstatesman.com
+  feed: https://www.newstatesman.com/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: The Spectator
+  site: https://www.spectator.co.uk
+  feed: null
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: UnHerd
+  site: https://unherd.com
+  feed: https://unherd.com/feed/
+  tier: 2
+  tags: P
+  full_text: true
+  verse: false
+- name: Le Monde diplomatique (English)
+  site: https://mondediplo.com
+  feed: https://mondediplo.com/backend
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+- name: Project Syndicate
+  site: https://www.project-syndicate.org
+  feed: https://www.project-syndicate.org/rss
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+Tech:
+- name: Wired
+  site: https://www.wired.com
+  feed: https://www.wired.com/feed/rss
+  tier: 1
+  tags: T
+  full_text: false
+  verse: false
+- name: 'Wired: Longreads'
+  site: https://www.wired.com/tag/longreads/
+  feed: https://www.wired.com/feed/tag/longreads/latest/rss
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: MIT Technology Review
+  site: https://www.technologyreview.com
+  feed: https://www.technologyreview.com/feed/
+  tier: 1
+  tags: AT
+  full_text: true
+  verse: true
+- name: Stratechery
+  site: https://stratechery.com
+  feed: https://stratechery.com/feed/
+  tier: 1
+  tags: T
+  full_text: false
+  verse: false
+- name: Works in Progress
+  site: https://worksinprogress.co
+  feed: https://www.worksinprogress.news/feed
+  tier: 1
+  tags: AT
+  full_text: true
+  verse: true
+- name: Asterisk
+  site: https://asteriskmag.com
+  feed: https://asteriskmag.com/feed
+  tier: 1
+  tags: AT
+  full_text: false
+  verse: false
+- name: IEEE Spectrum
+  site: https://spectrum.ieee.org
+  feed: https://spectrum.ieee.org/feeds/feed.rss
+  tier: 1
+  tags: AT
+  full_text: true
+  verse: true
+- name: Communications of the ACM
+  site: https://cacm.acm.org
+  feed: https://cacm.acm.org/feed/
+  tier: 1
+  tags: AT
+  full_text: false
+  verified: false
+  verse: false
+- name: Rest of World
+  site: https://restofworld.org
+  feed: https://restofworld.org/feed/latest/
+  tier: 1
+  tags: T
+  full_text: false
+  verse: false
+- name: 404 Media
+  site: https://www.404media.co
+  feed: https://www.404media.co/rss/
+  tier: 1
+  tags: T
+  full_text: true
+  verse: true
+- name: The Verge
+  site: https://www.theverge.com
+  feed: https://www.theverge.com/rss/index.xml
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: 'Ars Technica: Features'
+  site: https://arstechnica.com
+  feed: https://feeds.arstechnica.com/arstechnica/features
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: The Information
+  site: https://www.theinformation.com
+  feed: https://www.theinformation.com/feed
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: The New Atlantis
+  site: https://www.thenewatlantis.com
+  feed: https://www.thenewatlantis.com/feed
+  tier: 1
+  tags: AT
+  full_text: false
+  verse: false
+- name: Logic(s)
+  site: https://logicmag.io
+  feed: https://logicmag.io/rss.xml
+  tier: 2
+  tags: AT
+  full_text: true
+  verse: false
+- name: Palladium
+  site: https://www.palladiummag.com
+  feed: https://www.palladiummag.com/feed/index.xml
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: Arena
+  site: https://arenamag.com
+  feed: null
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: Colossus Review
+  site: https://joincolossus.com
+  feed: null
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: Kernel
+  site: https://kernelmag.io
+  feed: null
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
+- name: 'Paul Graham: Essays'
+  site: https://paulgraham.com/articles.html
+  feed: http://www.aaronsw.com/2002/feeds/pgessays.rss
+  tier: 1
+  tags: T
+  full_text: false
+  verse: false
+- name: Gwern
+  site: https://gwern.net
+  feed: null
+  tier: 1
+  tags: AT
+  full_text: false
+  verse: false
+- name: Simon Willison
+  site: https://simonwillison.net
+  feed: https://simonwillison.net/atom/everything/
+  tier: 1
+  tags: T
+  full_text: false
+  verse: false
+- name: Benedict Evans
+  site: https://www.ben-evans.com
+  feed: https://www.ben-evans.com/benedictevans?format=rss
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: Dan Wang
+  site: https://danwang.co
+  feed: https://danwang.co/feed/
+  tier: 2
+  tags: TP
+  full_text: true
+  verse: false
+- name: LessWrong (curated)
+  site: https://www.lesswrong.com
+  feed: https://www.lesswrong.com/feed.xml?view=curated-rss
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+Science and academia:
+- name: Nature
+  site: https://www.nature.com
+  feed: https://www.nature.com/nature.rss
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: 'Science: News'
+  site: https://www.science.org/news
+  feed: https://www.science.org/rss/news_current.xml
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: Quanta Magazine
+  site: https://www.quantamagazine.org
+  feed: https://www.quantamagazine.org/feed/
+  tier: 1
+  tags: AT
+  full_text: false
+  verse: false
+- name: Scientific American
+  site: https://www.scientificamerican.com
+  feed: https://www.scientificamerican.com/platform/syndication/rss/
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: New Scientist
+  site: https://www.newscientist.com
+  feed: https://www.newscientist.com/feed/home/
+  tier: 2
+  tags: A
+  full_text: false
+  verified: false
+  verse: false
+- name: Nautilus
+  site: https://nautil.us
+  feed: https://nautil.us/feed
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Undark
+  site: https://undark.org
+  feed: https://undark.org/feed/
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Knowable Magazine
+  site: https://knowablemagazine.org
+  feed: https://knowablemagazine.org/rss
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: STAT
+  site: https://www.statnews.com
+  feed: https://www.statnews.com/feed/
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: The Chronicle of Higher Education
+  site: https://www.chronicle.com
+  feed: null
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: Inside Higher Ed
+  site: https://www.insidehighered.com
+  feed: https://www.insidehighered.com/rss.xml
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Times Higher Education
+  site: https://www.timeshighereducation.com
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Issues in Science and Technology
+  site: https://issues.org
+  feed: https://issues.org/feed/
+  tier: 1
+  tags: AT
+  full_text: false
+  verse: false
+- name: Daedalus
+  site: https://www.amacad.org/daedalus
+  feed: null
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: Journal of Economic Perspectives
+  site: https://www.aeaweb.org/journals/jep
+  feed: null
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: Harvard Business Review
+  site: https://hbr.org
+  feed: http://feeds.hbr.org/harvardbusiness
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: MIT Sloan Management Review
+  site: https://sloanreview.mit.edu
+  feed: https://sloanreview.mit.edu/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: The Conversation (US)
+  site: https://theconversation.com/us
+  feed: https://theconversation.com/us/articles.atom
+  tier: 1
+  tags: AP
+  full_text: true
+  verse: true
+- name: JSTOR Daily
+  site: https://daily.jstor.org
+  feed: https://daily.jstor.org/feed/
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: VoxEU
+  site: https://cepr.org/voxeu
+  feed: null
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Marginal Revolution
+  site: https://marginalrevolution.com
+  feed: https://marginalrevolution.com/feed
+  tier: 2
+  tags: AP
+  full_text: false
+  verse: false
+Substack and newsletters:
+- name: Slow Boring
+  site: https://www.slowboring.com
+  feed: https://www.slowboring.com/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Noahpinion
+  site: https://www.noahpinion.blog
+  feed: https://www.noahpinion.blog/feed
+  tier: 1
+  tags: PT
+  full_text: true
+  verse: true
+- name: Chartbook (Adam Tooze)
+  site: https://adamtooze.substack.com
+  feed: https://adamtooze.substack.com/feed
+  tier: 1
+  tags: AP
+  full_text: false
+  verse: false
+- name: Letters from an American
+  site: https://heathercoxrichardson.substack.com
+  feed: https://heathercoxrichardson.substack.com/feed
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Silver Bulletin
+  site: https://www.natesilver.net
+  feed: https://www.natesilver.net/feed
+  tier: 1
+  tags: P
+  full_text: true
+  verse: true
+- name: Paul Krugman
+  site: https://paulkrugman.substack.com
+  feed: https://paulkrugman.substack.com/feed
+  tier: 2
+  tags: AP
+  full_text: true
+  verse: false
+- name: Brad DeLong
+  site: https://braddelong.substack.com
+  feed: https://braddelong.substack.com/feed
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Derek Thompson
+  site: https://www.derekthompson.org
+  feed: https://www.derekthompson.org/feed
+  tier: 2
+  tags: P
+  full_text: true
+  verse: false
+- name: Statecraft
+  site: https://www.statecraft.pub
+  feed: https://www.statecraft.pub/feed
+  tier: 2
+  tags: P
+  full_text: true
+  verse: false
+- name: Astral Codex Ten
+  site: https://www.astralcodexten.com
+  feed: https://www.astralcodexten.com/feed
+  tier: 1
+  tags: T
+  full_text: true
+  verse: true
+- name: One Useful Thing
+  site: https://www.oneusefulthing.org
+  feed: https://www.oneusefulthing.org/feed
+  tier: 1
+  tags: AT
+  full_text: true
+  verse: true
+- name: Construction Physics
+  site: https://www.construction-physics.com
+  feed: https://www.construction-physics.com/feed
+  tier: 1
+  tags: T
+  full_text: true
+  verse: true
+- name: Import AI
+  site: https://importai.substack.com
+  feed: https://importai.substack.com/feed
+  tier: 1
+  tags: T
+  full_text: true
+  verse: true
+- name: Dwarkesh Patel
+  site: https://www.dwarkesh.com
+  feed: https://www.dwarkesh.com/feed
+  tier: 1
+  tags: T
+  full_text: true
+  verse: true
+- name: Don't Worry About the Vase
+  site: https://thezvi.substack.com
+  feed: https://thezvi.substack.com/feed
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: Interconnects
+  site: https://www.interconnects.ai
+  feed: https://www.interconnects.ai/feed
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: Understanding AI
+  site: https://www.understandingai.org
+  feed: https://www.understandingai.org/feed
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: AI as Normal Technology
+  site: https://www.normaltech.ai
+  feed: https://www.normaltech.ai/feed
+  tier: 2
+  tags: AT
+  full_text: true
+  verse: false
+- name: ChinaTalk
+  site: https://www.chinatalk.media
+  feed: https://www.chinatalk.media/feed
+  tier: 2
+  tags: TP
+  full_text: true
+  verse: false
+- name: Exponential View
+  site: https://www.exponentialview.co
+  feed: https://www.exponentialview.co/feed
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: Not Boring
+  site: https://www.notboring.co
+  feed: https://www.notboring.co/feed
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: The Pragmatic Engineer
+  site: https://newsletter.pragmaticengineer.com
+  feed: https://newsletter.pragmaticengineer.com/feed
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+- name: Experimental History
+  site: https://www.experimental-history.com
+  feed: https://www.experimental-history.com/feed
+  tier: 1
+  tags: A
+  full_text: true
+  verse: true
+- name: The Honest Broker
+  site: https://www.honest-broker.com
+  feed: https://www.honest-broker.com/feed
+  tier: 1
+  tags: P
+  full_text: true
+  verse: true
+- name: Asimov Press
+  site: https://www.asimov.press
+  feed: https://www.asimov.press/feed
+  tier: 2
+  tags: AT
+  full_text: true
+  verse: false
+- name: The Intrinsic Perspective
+  site: https://www.theintrinsicperspective.com
+  feed: https://www.theintrinsicperspective.com/feed
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Escaping Flatland
+  site: https://www.henrikkarlsson.xyz
+  feed: https://www.henrikkarlsson.xyz/feed
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: The Common Reader
+  site: https://www.commonreader.co.uk
+  feed: https://www.commonreader.co.uk/feed
+  tier: 2
+  tags: A
+  full_text: true
+  verse: false
+- name: Culture Study
+  site: https://annehelen.substack.com
+  feed: https://annehelen.substack.com/feed
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Sinocism
+  site: https://sinocism.com
+  feed: https://sinocism.com/feed
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Money Stuff (Matt Levine)
+  site: https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine
+  feed: https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine.rss
+  tier: 1
+  tags: P
+  full_text: false
+  verse: false
+- name: Platformer
+  site: https://www.platformer.news
+  feed: https://www.platformer.news/rss/
+  tier: 2
+  tags: T
+  full_text: true
+  verse: false
+Curators:
+- name: Arts & Letters Daily
+  site: https://www.aldaily.com
+  feed: https://www.aldaily.com/feed/
+  tier: 1
+  tags: A
+  full_text: false
+  verse: false
+- name: The Browser
+  site: https://thebrowser.com
+  feed: null
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: Longreads
+  site: https://longreads.com
+  feed: https://longreads.com/feed/
+  tier: 2
+  tags: P
+  full_text: false
+  verse: false
+- name: 3 Quarks Daily
+  site: https://3quarksdaily.com
+  feed: https://3quarksdaily.com/feed
+  tier: 2
+  tags: A
+  full_text: false
+  verse: false
+- name: Hacker News (best)
+  site: https://news.ycombinator.com/best
+  feed: https://hnrss.org/best
+  tier: 2
+  tags: T
+  full_text: false
+  verse: false
