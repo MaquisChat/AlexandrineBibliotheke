@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from common import ROOT, fetch, load_sources, parse_feed, entry_time, entry_html, entry_link, strip_tags
 from newsletters import fetch_newsletters
+from epub_tools import clean_html
 
 PER_SOURCE = 40
 # Print periodicals keep their back issues on the page for much longer than the
@@ -25,6 +26,8 @@ PER_SOURCE = 40
 BACK_DAYS = {"weekly": 90, "biweekly": 90}
 BACK_DAYS_DEFAULT = 365
 BACK_PER_SOURCE = 150
+KEEP_TEXT = False        # set when building the artifact, which has an in-page reader
+CHUNK_BYTES = 400_000    # article text is split into files of about this size
 SEARCH_META = ('<meta name="claude:search" content="Reading Desk is a digest of new articles from '
                'influential magazines, journals and newsletters. Browse by day or by publication, '
                'filter by academia, tech or public life, search titles, and tap a headline to open '
@@ -87,6 +90,8 @@ def collect(args):
                 "x": text[:220]}
         if len(text) >= 2500:
             item["w"] = len(text.split())
+            if KEEP_TEXT:
+                item["_h"] = entry_html(e)   # full article, for the private artifact's reader
         items.append(item)
     items.sort(key=lambda x: -x["d"])
     return i, items[:BACK_PER_SOURCE if src.get("frequency") else PER_SOURCE], None
@@ -121,6 +126,8 @@ def main():
                          "'auto' works it out on GitHub Actions")
     args = ap.parse_args()
 
+    global KEEP_TEXT
+    KEEP_TEXT = bool(args.artifact)
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(days=args.days)
     sources = load_sources()
@@ -184,9 +191,13 @@ def main():
                 "d": int(m["time"].timestamp()), "x": m["text"][:220]}
         if len(m["text"]) >= 2500:
             item["w"] = len(m["text"].split())
+            if KEEP_TEXT:
+                item["_h"] = m["html"]
         items.append(item)
         mail_count += 1
     items.sort(key=lambda x: -x["d"])
+    # Full text never goes into the public page: take it out before anything is written.
+    texts = {it["u"]: it.pop("_h") for it in items if "_h" in it}
 
     data = {
         "generated": int(now.timestamp()), "days": args.days,
@@ -210,8 +221,39 @@ def main():
         page = page.replace("__SEARCH_META__", SEARCH_META)
         assert "__DATA__" not in page
         (art / "index.html").write_text(page)
+        # Article text for the reader, packed into numbered files loaded on demand.
+        text_dir = art / "text"
+        if text_dir.exists():
+            for old in text_dir.glob("*.json"):
+                old.unlink()
+        text_dir.mkdir(exist_ok=True)
+        chunk_of, chunk, size, n = {}, {}, 0, 0
+
+        def flush():
+            nonlocal chunk, size, n
+            if chunk:
+                (text_dir / f"{n:03d}.json").write_text(
+                    json.dumps(chunk, ensure_ascii=False, separators=(",", ":")))
+                n += 1
+                chunk, size = {}, 0
+
+        for it in items:
+            raw = texts.get(it["u"])
+            if not raw:
+                continue
+            body = clean_html(raw, it["u"])
+            if len(strip_tags(body)) < 2000:
+                continue
+            chunk[it["u"]] = body
+            chunk_of[it["u"]] = n
+            size += len(body.encode())
+            if size >= CHUNK_BYTES:
+                flush()
+        flush()
         head = {k: v for k, v in data.items() if k != "items"}
-        rows = [head] + items
+        rows = [head] + [({**it, "c": chunk_of[it["u"]]} if it["u"] in chunk_of else it)
+                         for it in items]
+        print(f"Artifact: {len(chunk_of)} articles readable in the page, in {n} text files")
         (art / "data.json").write_text("[\n" + ",\n".join(
             json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n")
     (site / "manifest.webmanifest").write_text(json.dumps({

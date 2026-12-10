@@ -59,6 +59,27 @@ h3 { font: 600 .95rem/1.2 Georgia, "Iowan Old Style", serif; color: var(--muted)
 .hide-pub { margin-left: 10px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px;
   font-size: .75rem; color: var(--muted); cursor: pointer; letter-spacing: 0; text-transform: none; font-weight: 400; }
 h2 a.arch + .hide-pub { margin-left: 10px; }
+#reader { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: none; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+#reader.on { display: flex; }
+body.reading { overflow: hidden; }
+.rbar { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.rbar .src { flex: 1; min-width: 0; color: var(--accent); font-weight: 600; font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rbar button, .rbar a { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: .85rem;
+  color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+#rscroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 20px calc(60px + env(safe-area-inset-bottom)); }
+#reader article { max-width: 680px; margin: 0 auto; font: 1.12rem/1.65 Georgia, "Iowan Old Style", serif; overflow-wrap: break-word; }
+#reader h1 { font: 700 1.7rem/1.2 Georgia, "Iowan Old Style", serif; margin: 28px 0 8px; }
+#reader .rmeta { font: .85rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); margin-bottom: 26px; }
+#reader article h1, #reader article h2, #reader article h3, #reader article h4 { font: 700 1.25rem/1.3 Georgia, "Iowan Old Style", serif;
+  color: var(--ink); letter-spacing: 0; text-transform: none; display: block; margin: 1.6em 0 .5em; }
+#reader article p { margin: 0 0 1.1em; }
+#reader article a { color: var(--accent); }
+#reader article blockquote { margin: 1.2em 0; padding-left: 16px; border-left: 3px solid var(--line); color: var(--muted); }
+#reader article pre { overflow-x: auto; font-size: .85rem; background: var(--card); padding: 12px; border-radius: 8px; }
+#reader article table { display: block; overflow-x: auto; font-size: .9rem; }
+#reader article hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.meta .rd { color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; font-size: .72rem; margin-left: 2px; }
 #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom));
   background: var(--ink); color: var(--bg); border-radius: 999px; padding: 9px 16px; font-size: .88rem;
   display: none; gap: 12px; align-items: center; z-index: 10; max-width: calc(100% - 32px); }
@@ -136,6 +157,15 @@ dialog .row .btn { white-space: nowrap; font-size: .88rem; }
   </div>
 </dialog>
 
+<div id="reader" role="dialog" aria-modal="true" aria-label="Article">
+  <div class="rbar">
+    <button id="rclose">&#8592; Back</button>
+    <span class="src" id="rsrc"></span>
+    <a id="rorig" target="_blank" rel="noopener">Original</a>
+  </div>
+  <div id="rscroll"><h1 id="rtitle"></h1><div class="rmeta" id="rmeta"></div><article id="rbody"></article></div>
+</div>
+
 <div id="toast" role="status"><span id="toast-text"></span><button id="toast-undo">Undo</button></div>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -209,17 +239,51 @@ dialog .row .btn { white-space: nowrap; font-size: .88rem; }
     });
   }
 
+  // In-page reader (artifact only): article text lives in numbered files beside the page.
+  var chunks = {};
+  function loadChunk(c) {
+    if (!chunks[c]) chunks[c] = fetch("text/" + ("00" + c).slice(-3) + ".json").then(function (r) {
+      if (!r.ok) throw new Error(r.status); return r.json();
+    });
+    chunks[c].catch(function () { delete chunks[c]; });
+    return chunks[c];
+  }
+  function openReader(it) {
+    var s = S[it.s];
+    $("rsrc").textContent = s.n; $("rtitle").textContent = it.t; $("rorig").href = safeUrl(it.u);
+    $("rmeta").textContent = new Date(it.d * 1000).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+      (it.w ? " · " + Math.max(1, Math.round(it.w / 240)) + " min read" : "");
+    $("rbody").textContent = "Loading";
+    $("reader").classList.add("on"); document.body.classList.add("reading"); $("rscroll").scrollTop = 0;
+    var want = it.u; $("reader").dataset.u = want;
+    loadChunk(it.c).then(function (m) {
+      if ($("reader").dataset.u !== want) return;
+      if (!m[want]) throw new Error("missing");
+      $("rbody").innerHTML = m[want];   // cleaned at build time: text markup and web links only
+      Array.prototype.forEach.call($("rbody").querySelectorAll("a[href]"), function (l) { l.target = "_blank"; l.rel = "noopener"; });
+    }).catch(function () {
+      if ($("reader").dataset.u === want) $("rbody").textContent = "The text of this article could not be loaded. Use Original to read it on the publisher's site.";
+    });
+  }
+  function closeReader() { $("reader").classList.remove("on"); document.body.classList.remove("reading"); $("reader").dataset.u = ""; }
+  $("rclose").addEventListener("click", closeReader);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("reader").classList.contains("on")) closeReader(); });
+
   function row(it, showSource) {
     var s = S[it.s], r = el("div", "item" + (read[it.u] ? " read" : ""));
     var body = el("div", "body");
     var a = el("a", "t", it.t); a.href = safeUrl(it.u); a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", function () { read[it.u] = it.d; set("rd-read", JSON.stringify(read)); r.classList.add("read"); });
+    a.addEventListener("click", function (ev) {
+      read[it.u] = it.d; set("rd-read", JSON.stringify(read)); r.classList.add("read");
+      if (it.c != null) { ev.preventDefault(); openReader(it); }
+    });
     body.appendChild(a);
     var m = el("div", "meta");
     if (showSource) { m.appendChild(el("span", "src", s.n)); m.appendChild(document.createTextNode(" · ")); }
     var bits = [new Date(it.d * 1000).toLocaleString(undefined, showSource ? { hour: "numeric", minute: "2-digit" } : { weekday: "short", day: "numeric", month: "short" })];
     if (it.w) bits.push(Math.max(1, Math.round(it.w / 240)) + " min read");
     m.appendChild(document.createTextNode(bits.join(" · ")));
+    if (it.c != null) { m.appendChild(document.createTextNode(" ")); m.appendChild(el("span", "rd", "Reader")); }
     body.appendChild(m);
     if (it.x) body.appendChild(el("div", "snip", it.x));
     r.appendChild(body);

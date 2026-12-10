@@ -116,6 +116,15 @@ forward what the previous build held, so issues stay listed after they drop out
 of a feed: three months for weeklies, a year for monthlies and quarterlies.
 Feeds only reach back a few weeks, so the history fills in from now onward.
 
+## Private artifact with an in-page reader
+
+`python scripts/build_digest.py --artifact DIR` writes a version of the page for
+publishing as a private Claude artifact: `index.html`, `data.json` and a `text/`
+folder holding the full text of every article whose feed carries it. In that
+version, articles tagged "Reader" open inside the page. The public GitHub page
+never contains article text. A daily scheduled Claude task rebuilds and
+republishes the artifact.
+
 ## Changing what you follow
 
 Edit `sources.yaml`. `tier` sets 1 (read closely) or 2 (skim); `verse: true`
